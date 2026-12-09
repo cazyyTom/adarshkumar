@@ -1,0 +1,185 @@
+/* ==========================================================================
+   01 · Landing hero: a bust drawn from 66,000 dots. Mobile first.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--color-night);
+  color: var(--color-paper);
+  cursor: crosshair;
+  touch-action: pan-y; /* the original page was fixed; here the visitor must still be able to scroll */
+}
+.hero[data-phase="ready"] { cursor: none; }
+
+.hero__stage { position: absolute; inset: 0; }
+.hero__stage canvas { display: block; width: 100%; height: 100%; }
+
+/* ---------- loader ---------- */
+.hero__loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: opacity 0.5s 0.15s;
+}
+.hero[data-phase="ready"] .hero__loader { opacity: 0; }
+
+.hero__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220px;
+  height: 220px;
+  translate: -50% -50%;
+  overflow: visible;
+}
+.hero__ring circle {
+  fill: color-mix(in srgb, var(--color-paper) 18%, transparent);
+  transition: fill 0.25s, r 0.25s;
+}
+.hero__ring circle[data-on] {
+  fill: var(--color-paper);
+  r: 2.2px;
+}
+
+.hero__count {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -60%;
+  font: 400 34px/1 var(--font-mono);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hero__label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% 26px;
+  font: 400 11px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  white-space: nowrap;
+}
+
+/* ---------- text ---------- */
+.hero__logo,
+.hero__name,
+.hero__tag,
+.hero__hint {
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.9s, translate 0.9s var(--ease-out);
+}
+
+.hero__logo {
+  top: 20px;
+  left: var(--gutter);
+  font: 400 26px/1 var(--font-serif);
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.hero[data-phase="ready"] .hero__logo { opacity: 0.9; }
+.hero[data-phase="ready"] .hero__logo:hover,
+.hero[data-phase="ready"] .hero__logo:focus-visible {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* mobile: name and tagline side by side near the top */
+.hero__name,
+.hero__tag {
+  top: 72px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  translate: 0 10px;
+}
+.hero__name { left: var(--gutter); }
+.hero__tag {
+  right: var(--gutter);
+  color: var(--color-muted);
+  text-align: right;
+  transition-delay: 0.12s;
+}
+.hero[data-phase="ready"] .hero__name,
+.hero[data-phase="ready"] .hero__tag {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.hero__hint {
+  bottom: 60px;
+  left: 50%;
+  translate: -50% 10px;
+  font: 400 11px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition-delay: 0.5s;
+}
+.hero[data-phase="ready"] .hero__hint {
+  opacity: 0.45;
+  translate: -50% 0;
+}
+
+/* ---------- pill ---------- */
+.hero__pill {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 7;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: 400 11px/1.2 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  box-shadow: 0 0 0 1px var(--color-line), 0 10px 24px -12px #0006;
+  animation: hero-pill-in 0.6s var(--ease-out) 4s both;
+}
+@keyframes hero-pill-in {
+  0% { opacity: 0; transform: translateY(8px); }
+}
+
+@media (min-width: 601px) {
+  .hero__pill {
+    bottom: 20px;
+    left: 20px;
+    right: auto;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 701px) {
+  .hero__name,
+  .hero__tag {
+    top: 50%;
+    font-size: clamp(17px, 1.6vw, 24px);
+    translate: 0 calc(10px - 50%);
+  }
+  .hero[data-phase="ready"] .hero__name,
+  .hero[data-phase="ready"] .hero__tag { translate: 0 -50%; }
+  .hero__hint { bottom: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__loader,
+  .hero__logo,
+  .hero__name,
+  .hero__tag,
+  .hero__hint { transition: none; }
+  .hero__pill { animation: none; }
+}

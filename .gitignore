@@ -1,0 +1,21 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Claude Code: local settings for this machine only
+.claude/settings.local.json
+
+# Logs / scratch
+*.log
+tmp/
+
+# If you later keep raw, uncompressed originals next to the site, put them
+# in a folder like this so they don't bloat the repo:
+_originals/

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adarsh Kumar · Robotics &amp; Mechanical Engineering</title>
+  <meta name="description" content="Adarsh Kumar, Mechanical Engineering at IIT Roorkee (graduating 2027). Mechanical design, CAD/FEA, manufacturing and robotics. Open to full-time roles in mechanical design and robotics product development.">
+  <meta name="theme-color" content="#0f110d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Adarsh Kumar · Robotics &amp; Mechanical Engineering">
+  <meta property="og:description" content="Mechanical design, CAD/FEA, manufacturing and robotics. IIT Roorkee, graduating 2027. Open to full-time roles.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f110d'/%3E%3Cpath d='M16 7l11 18h-6.2L16 16.6 11.2 25H5z' fill='%23f0e5c8'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/education.css">
+  <link rel="stylesheet" href="css/ribbon.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/detail.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+</head>
+<body>
+<main>
+
+  <!-- ================================================================
+       01 · HERO
+       data-video: your avatar video (see docs/AVATAR_GUIDE.md), e.g.
+                   data-video="assets/avatar/avatar.mp4". When set, it is used.
+       data-model: the 3D bust (GLB) used while data-video is empty.
+       ================================================================ -->
+  <section id="home" class="hero" data-phase="loading" aria-label="Introduction"
+           data-video=""
+           data-model="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261115_071021_742152ba-5554-4270-9dc5-286bcff36a1a.glb">
+    <div class="hero__stage" aria-hidden="true"></div>
+    <div class="hero__loader" role="progressbar" aria-label="Loading the dots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <svg class="hero__ring" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+      <span class="hero__count">000</span>
+      <span class="hero__label">66,000 dots</span>
+    </div>
+    <a class="hero__logo" href="./">Adarsh.</a>
+    <h1 class="hero__name">Adarsh Kumar</h1>
+    <p class="hero__tag">Builds machines that move</p>
+    <p class="hero__hint">Move the light</p>
+    <a class="hero__pill" href="#contact">Get in touch →</a>
+  </section>
+  <script src="js/hero-boot.js"></script>
+
+  <!-- ================================================================
+       02 · EDUCATION
+       Stats: data-value is the final number; data-decimals / data-prefix /
+       data-suffix control formatting. Keep the .sr-only text in sync.
+       ================================================================ -->
+  <section id="education" class="edu" aria-labelledby="edu-title">
+    <p class="edu__word" aria-hidden="true">LEARN</p>
+
+    <div class="edu__panel">
+      <div class="edu__grad" aria-hidden="true"></div>
+      <div class="edu__content">
+        <p class="eyebrow edu__eyebrow">• Education</p>
+        <h2 id="edu-title" class="edu__title">Built on strong<br>engineering<br>fundamentals</h2>
+        <p class="edu__text">B.Tech in Mechanical Engineering at IIT Roorkee, now in the fourth year. Focused on mechanical design, CAD/FEA, manufacturing and prototyping.</p>
+      </div>
+    </div>
+
+    <svg class="edu__lines" aria-hidden="true"></svg>
+
+    <ul class="edu__stats">
+      <li class="edu__stat" data-pos="l">
+        <span class="sr-only">Graduating 2027 from IIT Roorkee</span>
+        <span class="edu__num" aria-hidden="true" data-value="2027">2027</span>
+        <span class="edu__cap" aria-hidden="true">Graduating<br>IIT Roorkee</span>
+      </li>
+      <li class="edu__stat" data-pos="c">
+        <span class="sr-only">7+ projects in robotics and design</span>
+        <span class="edu__num" aria-hidden="true" data-value="7" data-suffix="+">7+</span>
+        <span class="edu__cap" aria-hidden="true">Projects<br>Robotics &amp; design</span>
+      </li>
+      <li class="edu__stat" data-pos="r">
+        <span class="sr-only">1 internship in research and development</span>
+        <span class="edu__num" aria-hidden="true" data-value="1">1</span>
+        <span class="edu__cap" aria-hidden="true">Internship<br>Research &amp; development</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ================================================================
+       03 · WORK EXPERIENCE (frames are filled from js/content.js → WORK)
+       ================================================================ -->
+  <section id="experience" class="rib" aria-labelledby="exp-title">
+    <div class="rib__stage" data-r="stage">
+      <h2 id="exp-title" class="rib__h" aria-label="Hands-on experience">
+        <span class="rib__hl rib__hl--1" data-r="l1" aria-hidden="true"><span>HANDS-ON</span></span>
+        <span class="rib__hl rib__hl--2" data-r="l2" aria-hidden="true"><span>EXPERIENCE</span></span>
+      </h2>
+      <p class="rib__cap" data-r="cap">Where theory met real hardware, and where I learned to lead.</p>
+      <div class="rib__glow" data-r="glow" aria-hidden="true"></div>
+      <div class="rib__cross" data-r="cross" aria-hidden="true"><i>+</i></div>
+      <div class="rib__rule" data-r="rule" aria-hidden="true"></div>
+      <canvas class="rib__gl" data-r="gl" aria-hidden="true"></canvas>
+      <a class="rib__hint" data-r="hint" href="#contact">GET IN TOUCH &nbsp;→</a>
+      <div class="rib__top">
+        <div class="rib__logo"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M11 0l11 18h-6.200L11 9.600 6.200 18H0z"/></svg>EXPERIENCE</div>
+        <nav class="rib__pager" data-r="pager" aria-label="Section navigation">
+          <a href="#education" aria-label="Previous section: Education">←</a>
+          <a href="#projects" aria-label="Next section: Projects">→</a>
+        </nav>
+        <div class="rib__acts">
+          <a href="#contact"><i></i>LET'S TALK</a>
+          <a class="rib__resume" href="assets/resume.pdf" target="_blank" rel="noopener">RESUME ↗</a>
+        </div>
+      </div>
+      <div class="rib__bot">
+        <p>An R&amp;D internship, student engineering teams and leadership roles beyond the lab.</p>
+        <div class="mid">DESIGN<s>/</s>SIMULATION<s>/</s>FABRICATION<s>/</s>TESTING</div>
+        <div class="r">SCROLL TO EXPLORE</div>
+      </div>
+      <p class="rib__tap" data-r="tap" aria-hidden="true"><span class="rib__tap-m">Click</span><span class="rib__tap-t">Tap</span> a card to view details <b>↗</b></p>
+      <div class="rib__name" data-r="name" aria-hidden="true"></div>
+    </div>
+    <ol class="sr-only" data-r="list"></ol>
+  </section>
+
+  <!-- ================================================================
+       04 · PROJECTS (frames are filled from js/content.js → PROJECTS)
+       ================================================================ -->
+  <section id="projects" class="rib" aria-labelledby="proj-title">
+    <div class="rib__stage" data-r="stage">
+      <h2 id="proj-title" class="rib__h" aria-label="Built to move">
+        <span class="rib__hl rib__hl--1" data-r="l1" aria-hidden="true"><span>BUILT TO</span></span>
+        <span class="rib__hl rib__hl--2" data-r="l2" aria-hidden="true"><span>MOVE</span></span>
+      </h2>
+      <p class="rib__cap" data-r="cap">Robots, mechanisms and experiments, built end to end.</p>
+      <div class="rib__glow" data-r="glow" aria-hidden="true"></div>
+      <div class="rib__cross" data-r="cross" aria-hidden="true"><i>+</i></div>
+      <div class="rib__rule" data-r="rule" aria-hidden="true"></div>
+      <canvas class="rib__gl" data-r="gl" aria-hidden="true"></canvas>
+      <a class="rib__hint" data-r="hint" href="#contact">GET IN TOUCH &nbsp;→</a>
+      <div class="rib__top">
+        <div class="rib__logo"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M11 0l11 18h-6.200L11 9.600 6.200 18H0z"/></svg>PROJECTS</div>
+        <nav class="rib__pager" data-r="pager" aria-label="Section navigation">
+          <a href="#experience" aria-label="Previous section: Work experience">←</a>
+          <a href="#machines" aria-label="Next section: Machines and tools">→</a>
+        </nav>
+        <div class="rib__acts">
+          <a href="#contact"><i></i>LET'S TALK</a>
+          <a class="rib__resume" href="assets/resume.pdf" target="_blank" rel="noopener">RESUME ↗</a>
+        </div>
+      </div>
+      <div class="rib__bot">
+        <p>Robots, mechanisms and instruments, taken from first sketch to working prototype.</p>
+        <div class="mid">ROBOTICS<s>/</s>CAD<s>/</s>FEA<s>/</s>FABRICATION</div>
+        <div class="r">SCROLL TO EXPLORE</div>
+      </div>
+      <p class="rib__tap" data-r="tap" aria-hidden="true"><span class="rib__tap-m">Click</span><span class="rib__tap-t">Tap</span> a card to view details <b>↗</b></p>
+      <div class="rib__name" data-r="name" aria-hidden="true"></div>
+    </div>
+    <ol class="sr-only" data-r="list"></ol>
+  </section>
+
+  <!-- ================================================================
+       05 · MACHINES & TOOLS (frames are filled from js/content.js → MACHINES)
+       ================================================================ -->
+  <section id="machines" class="rib" aria-labelledby="mach-title">
+    <div class="rib__stage" data-r="stage">
+      <h2 id="mach-title" class="rib__h" aria-label="Machines and tools">
+        <span class="rib__hl rib__hl--1" data-r="l1" aria-hidden="true"><span>MACHINES</span></span>
+        <span class="rib__hl rib__hl--2" data-r="l2" aria-hidden="true"><span>&amp; TOOLS</span></span>
+      </h2>
+      <p class="rib__cap rib__cap--note" data-r="cap"><em>Hands-on with every machine here.</em><span>I can set up and run each one on my own, from raw stock to finished part.</span></p>
+      <div class="rib__glow" data-r="glow" aria-hidden="true"></div>
+      <div class="rib__cross" data-r="cross" aria-hidden="true"><i>+</i></div>
+      <div class="rib__rule" data-r="rule" aria-hidden="true"></div>
+      <canvas class="rib__gl" data-r="gl" aria-hidden="true"></canvas>
+      <a class="rib__hint" data-r="hint" href="#contact">GET IN TOUCH &nbsp;→</a>
+      <div class="rib__top">
+        <div class="rib__logo"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M11 0l11 18h-6.200L11 9.600 6.200 18H0z"/></svg>MACHINES</div>
+        <nav class="rib__pager" data-r="pager" aria-label="Section navigation">
+          <a href="#projects" aria-label="Previous section: Projects">←</a>
+          <a href="#contact" aria-label="Next section: Contact">→</a>
+        </nav>
+        <div class="rib__acts">
+          <a href="#contact"><i></i>LET'S TALK</a>
+          <a class="rib__resume" href="assets/resume.pdf" target="_blank" rel="noopener">RESUME ↗</a>
+        </div>
+      </div>
+      <div class="rib__bot">
+        <p>Photos: <a href="assets/Machines_Tools/CREDITS.md" target="_blank" rel="noopener">Wikimedia Commons contributors ↗</a></p>
+        <div class="mid">MACHINING<s>/</s>WELDING<s>/</s>LASER CUTTING<s>/</s>3D PRINTING</div>
+        <div class="r">SCROLL TO EXPLORE</div>
+      </div>
+      <div class="rib__name" data-r="name" aria-hidden="true"></div>
+    </div>
+    <ol class="sr-only" data-r="list"></ol>
+  </section>
+
+</main>
+
+<!-- ================================================================
+     06 · CONTACT
+     ================================================================ -->
+<footer id="contact" class="contact" aria-labelledby="contact-title">
+  <p class="eyebrow contact__eyebrow">• Contact</p>
+  <div class="contact__head">
+    <h2 id="contact-title" class="contact__title">Let's build something<br><em>that moves.</em></h2>
+    <p class="contact__lede">Looking for full-time roles in mechanical design and robotics product development. The fastest way to reach me is a phone call.</p>
+  </div>
+  <p class="contact__status"><i></i>Open to full-time roles</p>
+
+  <ul class="contact__list">
+    <li class="contact__row">
+      <a href="tel:+917452807944">
+        <span class="contact__label">Phone</span>
+        <span class="contact__value">+91 74528 07944</span>
+        <span class="contact__arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="contact__row">
+      <a href="mailto:adarsh8869@gmail.com">
+        <span class="contact__label">Email</span>
+        <span class="contact__value">adarsh8869@gmail.com</span>
+        <span class="contact__arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="contact__row">
+      <a href="https://www.linkedin.com/in/adarsh-kumar-8102b82b7/" target="_blank" rel="noopener">
+        <span class="contact__label">LinkedIn</span>
+        <span class="contact__value">linkedin.com/in/adarsh-kumar</span>
+        <span class="contact__arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="contact__row">
+      <a href="assets/resume.pdf" target="_blank" rel="noopener">
+        <span class="contact__label">Resume</span>
+        <span class="contact__value">View PDF</span>
+        <span class="contact__arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+  </ul>
+
+  <p class="contact__word" aria-hidden="true">Adarsh.</p>
+
+  <div class="contact__bar">
+    <span>© 2026 Adarsh Kumar</span>
+    <span>IIT Roorkee · Uttarakhand, India</span>
+    <a href="#home">Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- Experience details: filled by js/experience-detail.js from js/content.js → WORK -->
+<dialog class="xd" id="xd"></dialog>
+<!-- Project details: same view, filled from js/content.js → PROJECTS -->
+<dialog class="xd" id="pd"></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="js/education.js" defer></script>
+<script type="module" src="js/hero.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

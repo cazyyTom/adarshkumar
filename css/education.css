@@ -1,0 +1,183 @@
+/* ==========================================================================
+   02 · Education: full-bleed panel that morphs into an arch, stats around it.
+   Mobile first: a static arch card + one row of 3 stats. ≥768px: pinned scroll sequence.
+   ========================================================================== */
+
+.edu {
+  /* token mapping (no new hues) */
+  --edu-bg: var(--color-night);
+  --edu-accent: var(--color-tech);
+  --edu-accent-2: color-mix(in oklab, var(--color-tech) 78%, var(--color-paper));
+  --edu-text: var(--color-paper);
+  --edu-muted: var(--color-muted);
+  --edu-line: var(--color-hairline);
+  --edu-on-accent: var(--color-night); /* text that sits on the sage panel */
+
+  position: relative;
+  overflow: clip;
+  padding: 96px 0 112px;
+  background: var(--edu-bg);
+  color: var(--edu-text);
+}
+
+/* huge outlined background word */
+.edu__word {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  translate: -50% 0;
+  margin: 0;
+  font: 400 22vw/0.9 var(--font-serif);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--edu-text) 6%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- the panel / arch (mobile: static card) ---------- */
+.edu__panel {
+  position: relative;
+  width: 80vw;
+  margin: 0 auto;
+  border-radius: 40vw 40vw 0 0; /* radius = half the width → semicircle top */
+  background: var(--edu-accent);
+  color: var(--edu-on-accent);
+  overflow: hidden;
+}
+.edu__grad {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--edu-accent-2), var(--edu-accent));
+  pointer-events: none;
+}
+.edu__content {
+  position: relative;
+  padding: 30vw 28px 44px;
+  text-align: center;
+}
+.edu__eyebrow { opacity: 0.7; }
+.edu__title {
+  margin: 18px 0 0;
+  font: 400 clamp(32px, 9vw, 44px)/1 var(--font-serif);
+  letter-spacing: -0.01em;
+}
+.edu__text {
+  max-width: 260px;
+  margin: 18px auto 0;
+  font: 400 13px/1.5 var(--font-sans);
+  opacity: 0.8;
+}
+
+/* ---------- stats: one row of three ---------- */
+.edu__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 14px;
+  width: 86vw;
+  margin: 44px auto 0;
+  padding: 0;
+  list-style: none;
+}
+.edu__stat { margin: 0; text-align: center; }
+.edu__num {
+  display: block;
+  font: 400 clamp(2.25rem, 10vw, 4.5rem)/1 var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.edu__cap {
+  display: block;
+  margin-top: 10px;
+  font: 400 9.5px/1.5 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--edu-muted);
+}
+
+.edu__lines { display: none; }
+
+/* ==========================================================================
+   ≥768px: the arch layout (pinned when motion is allowed, static otherwise).
+   JS writes the arch geometry into --arch-* (px) on every refresh.
+   ========================================================================== */
+@media (min-width: 768px) {
+  .edu {
+    --arch-w: max(23vw, 320px);
+    --arch-l: calc((100% - var(--arch-w)) / 2);
+    --arch-t: 17vh;
+    --arch-b: 13vh;
+    --arch-pad: clamp(16px, 1.5vw, 28px);
+    --stat-gap: clamp(56px, 7vw, 140px);
+
+    height: 100vh;
+    height: 100svh;
+    padding: 0;
+  }
+
+  .edu__word {
+    top: 3vh;
+    opacity: 0;
+  }
+
+  .edu__panel {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    margin: 0;
+    border-radius: 0;
+    clip-path: inset(0px 0px 0px 0px round 0px 0px 0px 0px);
+  }
+  .edu__grad { opacity: 0; }
+
+  .edu__content {
+    position: absolute;
+    top: var(--content-top, 50%);
+    left: calc(var(--arch-l) + var(--arch-pad));
+    width: calc(var(--arch-w) - 2 * var(--arch-pad));
+    padding: 0;
+    text-align: left;
+  }
+  .edu__title {
+    font-size: clamp(28px, min(2.9vw, 5.2vh), 54px);
+    margin-top: 16px;
+  }
+  .edu__text {
+    margin: 16px 0 0;
+    font-size: clamp(12px, 0.9vw, 14px);
+  }
+
+  .edu__stats {
+    position: absolute;
+    top: var(--stats-top, 75%);
+    left: 0;
+    right: 0;
+    width: min(88vw, 1000px);
+    gap: 0 24px;
+    margin: 0 auto;
+    pointer-events: none;
+  }
+  .edu__cap { font-size: 10px; letter-spacing: 0.15em; }
+
+  .edu__num { font-size: clamp(3rem, 5vw, 4.5rem); }
+
+  .edu__lines {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .edu__lines path {
+    fill: none;
+    stroke: var(--edu-line);
+    stroke-width: 1;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .edu__lines circle { fill: var(--edu-text); }
+}
